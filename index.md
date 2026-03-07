@@ -3,8 +3,8 @@
 layout: home
 
 hero:
-  name: "Soltech LLC"
-  text: "A Mobile App and Software Company"
+  name: "Sol Company"
+  text: "Serving people."
   tagline: Look out for our apps and software.
   actions:
     - theme: brand
