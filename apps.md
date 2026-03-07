@@ -8,14 +8,14 @@ layout: doc
 
 [ClubKey is a loyalty and rewards app for restaurants and cafes.](https://clubkey.site) With ClubKey, you can give only your most loyal customers discounts and rewards.
 
-## Todo List
+## Northstead
 
-Todo List is a simple mobile app that allows users to create and manage a list of tasks. Users can add and delete tasks, as well as mark tasks as complete. All data is stored locally on the user's device.
+Northstead makes it easy for nurseries to manage their plant inventory and sales.
 
-[Todo List Website](https://todo-list.sol.company)
+[Northstead Website](https://northstead.app)
 
-## NurseryPeople.com
+## Faylo
 
-NurseryPeople.com is a website where people can find wholesale plants and the nurseries that grow them. At this time, we are not pursuing any new features for this site. However, we are always open to feedback and suggestions from our users.
+Faylo helps farmers manage their equipment. 
 
-[View NurseryPeople.com](https://nurserypeople.com)
+[Faylo Website](https://faylo.app)
