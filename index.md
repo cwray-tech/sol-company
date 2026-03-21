@@ -21,3 +21,12 @@ features:
     
 ---
 
+<!-- TrustBox script -->
+<script type="text/javascript" src="//widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js" async></script>
+<!-- End TrustBox script -->
+
+<!-- TrustBox widget - Review Collector -->
+<div class="trustpilot-widget" data-locale="en-US" data-template-id="56278e9abfbbba0bdcd568bc" data-businessunit-id="69bd90ab6fa7f3564af9d50b" data-style-height="52px" data-style-width="100%" data-token="6504c205-9a04-407a-ba40-2e1b103bd908">
+  <a href="https://www.trustpilot.com/review/sol.company" target="_blank" rel="noopener">Trustpilot</a>
+</div>
+<!-- End TrustBox widget -->
