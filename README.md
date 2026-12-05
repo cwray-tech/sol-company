@@ -24,7 +24,7 @@ npm run preview
 
 Keystatic collections and singletons live under `content/`:
 
-- `content/apps/*` — app pages (Tierra Ag, Northstead, ClubKey)
+- `content/apps/*` — app pages (Tierra Ag, Northstead)
 - `content/settings/{site,header,footer}.yaml`
 - `content/home.yaml`, `content/about.mdoc`, `content/contact.yaml`
 

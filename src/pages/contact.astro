@@ -7,7 +7,7 @@ const site = await getSiteSettings();
 const tel = site.phone.replace(/[^\d+]/g, '');
 ---
 
-<BaseLayout title="Contact" description="Get in touch with Sol Company about Tierra Ag, Northstead, ClubKey, or anything else.">
+<BaseLayout title="Contact" description="Get in touch with Sol Company about Tierra Ag, Northstead, or anything else.">
   <section class="page-hero">
     <div class="container">
       <h1>{contact.heading}</h1>
@@ -63,7 +63,6 @@ const tel = site.phone.replace(/[^\d+]/g, '');
                 <option value="">General question</option>
                 <option>Tierra Ag</option>
                 <option>Northstead</option>
-                <option>ClubKey</option>
               </select>
             </label>
             <label>
