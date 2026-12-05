@@ -1,0 +1,23 @@
+---
+import type { NavLink } from '../types/content';
+
+type Props = {
+  motto: string;
+  copyright: string;
+  links: NavLink[];
+};
+
+const { motto, copyright, links } = Astro.props;
+---
+
+<footer class="site-footer">
+  <div class="container site-footer__inner">
+    <div>
+      {motto && <p class="site-footer__motto">{motto}</p>}
+      <p>{copyright}</p>
+    </div>
+    <div class="site-footer__links">
+      {links.map((link) => <a href={link.href}>{link.label}</a>)}
+    </div>
+  </div>
+</footer>

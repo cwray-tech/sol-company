@@ -1,0 +1,81 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getContact, getSiteSettings } from '../lib/content';
+
+const contact = await getContact();
+const site = await getSiteSettings();
+const tel = site.phone.replace(/[^\d+]/g, '');
+---
+
+<BaseLayout title="Contact" description="Get in touch with Sol Company about Tierra Ag, Northstead, ClubKey, or anything else.">
+  <section class="page-hero">
+    <div class="container">
+      <h1>{contact.heading}</h1>
+      <p>{contact.blurb}</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0;">
+    <div class="container contact-layout">
+      <dl class="contact-details">
+        <div>
+          <dt>Email</dt>
+          <dd><a href={`mailto:${contact.email}`}>{contact.email}</a></dd>
+        </div>
+        {
+          site.phone && (
+            <div>
+              <dt>Phone</dt>
+              <dd><a href={`tel:${tel}`}>{site.phone}</a></dd>
+            </div>
+          )
+        }
+        {
+          site.location && (
+            <div>
+              <dt>Location</dt>
+              <dd>{site.location}</dd>
+            </div>
+          )
+        }
+      </dl>
+
+      {
+        contact.formEnabled && (
+          <form class="contact-form" name="contact" method="POST" netlify netlify-honeypot="bot-field">
+            <input type="hidden" name="form-name" value="contact" />
+            <p class="sr-only">
+              <label>
+                Don’t fill this out: <input name="bot-field" />
+              </label>
+            </p>
+            <label>
+              Name
+              <input type="text" name="name" required autocomplete="name" />
+            </label>
+            <label>
+              Email
+              <input type="email" name="email" required autocomplete="email" />
+            </label>
+            <label>
+              Which app?
+              <select name="app">
+                <option value="">General question</option>
+                <option>Tierra Ag</option>
+                <option>Northstead</option>
+                <option>ClubKey</option>
+              </select>
+            </label>
+            <label>
+              Message
+              <textarea name="message" required />
+            </label>
+            <button class="btn btn--primary" type="submit">
+              Send message
+            </button>
+          </form>
+        )
+      }
+    </div>
+  </section>
+</BaseLayout>

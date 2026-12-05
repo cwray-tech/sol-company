@@ -1,0 +1,16 @@
+---
+import type { AppEntry } from '../types/content';
+
+type Props = { app: AppEntry };
+
+const { app } = Astro.props;
+---
+
+<a class="project-card" href={`/apps/${app.slug}`}>
+  <div class="project-card__meta">{app.audience}</div>
+  <div>
+    <h3 class="project-card__title">{app.title}</h3>
+    <p class="project-card__summary">{app.summary}</p>
+  </div>
+  <span class="project-card__arrow" aria-hidden="true">→</span>
+</a>

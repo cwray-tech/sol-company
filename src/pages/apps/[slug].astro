@@ -1,0 +1,61 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import MarkdocContent from '../../components/MarkdocContent.astro';
+import { getAllApps, getApp } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const apps = await getAllApps();
+  return apps.map((app) => ({ params: { slug: app.slug } }));
+}
+
+const { slug } = Astro.params;
+const app = slug ? await getApp(slug) : null;
+
+if (!app) {
+  return Astro.redirect('/apps');
+}
+
+const host = app.website ? new URL(app.website).hostname.replace(/^www\./, '') : null;
+---
+
+<BaseLayout title={app.seo.title || app.title} description={app.seo.description || app.summary}>
+  <section class="page-hero">
+    <div class="container">
+      <p class="section__eyebrow">{app.audience} · {app.status}</p>
+      <h1>{app.title}</h1>
+      <p>{app.summary}</p>
+      {
+        app.website && (
+          <div class="project-links">
+            <a class="btn btn--primary" href={app.website} rel="noopener">
+              Visit {host} ↗
+            </a>
+          </div>
+        )
+      }
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0;">
+    <div class="container app-detail">
+      <MarkdocContent source={app.body} />
+      {
+        app.highlights.length > 0 && (
+          <aside class="highlights">
+            <h2>Highlights</h2>
+            <ul>
+              {app.highlights.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </aside>
+        )
+      }
+    </div>
+    <div class="container">
+      <p style="margin-top: 3rem;">
+        <a href="/apps">← All apps</a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>
