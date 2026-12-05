@@ -1,0 +1,61 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AppCard from '../components/AppCard.astro';
+import { getAllApps, getHome, getSiteSettings } from '../lib/content';
+
+const site = await getSiteSettings();
+const home = await getHome();
+const apps = await getAllApps();
+---
+
+<BaseLayout title={site.defaultSeoTitle} description={site.defaultSeoDescription}>
+  <section class="hero" aria-label="Introduction">
+    <div class="hero__atmosphere" aria-hidden="true">
+      <div class="hero__sun"></div>
+    </div>
+    <div class="hero__inner">
+      <h1 class="hero__brand">{home.heroTitle}</h1>
+      <p class="hero__lead">{home.heroLead}</p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href={home.primaryCtaHref}>{home.primaryCtaLabel}</a>
+        <a class="btn btn--ghost" href={home.secondaryCtaHref}>{home.secondaryCtaLabel}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <p class="section__eyebrow">Apps</p>
+      <h2 class="section__title">{home.appsHeading}</h2>
+      <p class="section__lead">{home.appsLead}</p>
+      <div class="project-list">
+        {apps.map((app) => <AppCard app={app} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0;">
+    <div class="container">
+      <p class="section__eyebrow">Promise</p>
+      <h2 class="section__title">{home.valuesHeading}</h2>
+      <div class="passion-list">
+        {
+          home.values.map((item) => (
+            <article class="passion-item">
+              <h3>{item.title}</h3>
+              <p>{item.body}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <section class="cta-band">
+      <h2>{home.ctaHeading}</h2>
+      <p>{home.ctaBody}</p>
+      <a class="btn btn--primary" href={home.ctaHref}>{home.ctaLabel}</a>
+    </section>
+  </div>
+</BaseLayout>

@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AppCard from '../../components/AppCard.astro';
+import { getAllApps } from '../../lib/content';
+
+const apps = await getAllApps();
+---
+
+<BaseLayout
+  title="Apps"
+  description="Apps from Sol Company — Tierra Ag for farms, Northstead for nurseries, and ClubKey for restaurants and cafés."
+>
+  <section class="page-hero">
+    <div class="container">
+      <h1>Our apps</h1>
+      <p>Focused, secure, user-friendly software for the people who grow things and serve their communities.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0;">
+    <div class="container">
+      <div class="project-list">
+        {apps.map((app) => <AppCard app={app} />)}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

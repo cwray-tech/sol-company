@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Sol Company — Serving people">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8e6c8"/>
+      <stop offset="55%" stop-color="#f2c58a"/>
+      <stop offset="100%" stop-color="#e08a45"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="0.5" cy="0.45" r="0.5">
+      <stop offset="0%" stop-color="#fff3d6"/>
+      <stop offset="50%" stop-color="#f2b84b"/>
+      <stop offset="100%" stop-color="#e58a2b"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="980" cy="640" r="300" fill="url(#sun)"/>
+  <text x="80" y="290" fill="#1a1512" font-family="Georgia, serif" font-size="96">Sol Company</text>
+  <text x="80" y="360" fill="#3a2f28" font-family="Helvetica, Arial, sans-serif" font-size="34">Serving people. Like the Sun.</text>
+  <text x="80" y="550" fill="#3a2f28" font-family="Helvetica, Arial, sans-serif" font-size="24">sol.company</text>
+</svg>

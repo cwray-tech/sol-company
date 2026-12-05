@@ -1,0 +1,24 @@
+heroTitle: Sol Company
+heroLead: >-
+  Serving people. We build secure, user-friendly apps for farms, nurseries,
+  and local businesses — software that shows up every day, like the sun.
+primaryCtaLabel: See our apps
+primaryCtaHref: /apps
+secondaryCtaLabel: Contact us
+secondaryCtaHref: /contact
+appsHeading: Our apps
+appsLead: >-
+  Focused products for real operations: farm records in the field, nursery
+  inventory and sales, and loyalty for the cafés down the street.
+valuesHeading: What we promise
+values:
+  - title: Our apps are secure
+    body: We take security seriously and build every product to keep your data safe.
+  - title: Our apps are user friendly
+    body: Clear, intuitive tools that work on a phone between jobs — no manual required.
+  - title: Your data is private
+    body: We respect your privacy. We never sell your data, and it isn’t used to train AI models.
+ctaHeading: Have a question about our apps?
+ctaBody: Whether you run a farm, a nursery, or a café, we’d love to hear from you.
+ctaLabel: Get in touch
+ctaHref: /contact

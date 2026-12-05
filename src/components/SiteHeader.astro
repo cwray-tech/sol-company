@@ -1,0 +1,34 @@
+---
+import type { NavLink } from '../types/content';
+
+type Props = {
+  brand: string;
+  links: NavLink[];
+  pathname: string;
+};
+
+const { brand, links, pathname } = Astro.props;
+
+function isCurrent(href: string): boolean {
+  if (href === '/') return pathname === '/';
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
+---
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="/">
+      <span class="brand__sun" aria-hidden="true"></span>
+      {brand}
+    </a>
+    <nav class="nav" aria-label="Primary">
+      {
+        links.map((link) => (
+          <a href={link.href} aria-current={isCurrent(link.href) ? 'page' : undefined}>
+            {link.label}
+          </a>
+        ))
+      }
+    </nav>
+  </div>
+</header>
