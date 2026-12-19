@@ -15,5 +15,5 @@ export default defineConfig({
       edgeFunctions: false,
     },
   }),
-  integrations: [react(), markdoc(), keystatic(), sitemap()],
+  integrations: [react(), markdoc(), keystatic(), sitemap({ filter: (page) => !page.includes('/contact/thanks') })],
 });

@@ -42,7 +42,7 @@ const tel = site.phone.replace(/[^\d+]/g, '');
 
       {
         contact.formEnabled && (
-          <form class="contact-form" name="contact" method="POST" netlify netlify-honeypot="bot-field">
+          <form class="contact-form" name="contact" method="POST" action="/contact/thanks/" netlify netlify-honeypot="bot-field">
             <input type="hidden" name="form-name" value="contact" />
             <p class="sr-only">
               <label>
